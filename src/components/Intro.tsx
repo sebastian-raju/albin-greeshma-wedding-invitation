@@ -175,7 +175,7 @@ export default function Intro() {
         width={1140}
         height={930}
         priority
-        className="bloom watercolor pointer-events-none absolute -right-[4%] -top-[3%] w-[min(78vw,620px)] origin-top-right"
+        className="bloom intro-reveal invisible watercolor pointer-events-none absolute -right-[4%] -top-[3%] w-[min(78vw,620px)] origin-top-right"
       />
 
       {/* The card */}

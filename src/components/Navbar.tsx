@@ -14,16 +14,30 @@ export default function Navbar() {
   // Desktop: show the compact bar once the hero navigation scrolls away
   useGSAP(() => {
     const heroNav = document.getElementById("hero-nav");
-    // On short screens the hero hides its own menu, so the bar stays visible from the start
+    // On short screens the hero hides its own menu, so the bar appears after a short scroll instead
     const heroNavHidden = () => !heroNav || getComputedStyle(heroNav).display === "none";
-    const st = ScrollTrigger.create({
+    let full: ScrollTrigger | undefined;
+    let short: ScrollTrigger | undefined;
+    // onRefresh can fire while the triggers are still being created, so read them defensively
+    const update = () => setPinned(Boolean(heroNavHidden() ? short?.isActive : full?.isActive));
+    full = ScrollTrigger.create({
       trigger: "#hero-nav",
       start: "bottom top+=40",
       end: "max",
-      onToggle: (self) => setPinned(heroNavHidden() || self.isActive),
-      onRefresh: (self) => setPinned(heroNavHidden() || self.isActive),
+      onToggle: update,
+      onRefresh: update,
     });
-    return () => st.kill();
+    short = ScrollTrigger.create({
+      trigger: "#home",
+      start: "top -80",
+      end: "max",
+      onToggle: update,
+      onRefresh: update,
+    });
+    return () => {
+      full?.kill();
+      short?.kill();
+    };
   });
 
   useGSAP(

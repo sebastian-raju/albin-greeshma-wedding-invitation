@@ -47,6 +47,14 @@ export async function POST(req: Request) {
   const url = process.env.RSVP_SCRIPT_URL;
 
   if (!url) {
+    // On the live site a missing URL must fail loudly, or guests would see "thank you" while nothing is saved.
+    if (process.env.NODE_ENV === "production") {
+      console.error("[rsvp] RSVP_SCRIPT_URL is not set; reply NOT saved:", record);
+      return Response.json(
+        { ok: false, error: "We couldn't save your reply just now. Please try again in a moment." },
+        { status: 503 },
+      );
+    }
     // Not connected to a sheet yet (local preview). Accept it so the form can be tried out.
     console.info("[rsvp] RSVP_SCRIPT_URL is not set; would have saved:", record);
     return Response.json({ ok: true, demo: true });
