@@ -2,7 +2,7 @@
 
 import Image, { getImageProps } from "next/image";
 import { useEffect, useRef } from "react";
-import { gsap, ScrollTrigger, SplitText, useGSAP, prefersReducedMotion } from "@/lib/gsap";
+import { gsap, ScrollTrigger, SplitText, useGSAP, prefersReducedMotion, soft } from "@/lib/gsap";
 import { useIntro } from "./IntroProvider";
 import { useCountdown } from "@/lib/useCountdown";
 import { wedding } from "@/lib/wedding";
@@ -82,11 +82,11 @@ export default function Hero() {
 
       tl.current = gsap
         .timeline({ paused: true, defaults: { ease: "power3.out" } })
-        .from(q(".hero-floral"), { opacity: 0, scale: 0.86, filter: "blur(12px)", duration: 2.2, ease: "power2.out" }, 0)
+        .from(q(".hero-floral"), { opacity: 0, scale: 0.86, ...soft(12), duration: 2.2, ease: "power2.out" }, 0)
         // The photo simply fades up out of the paper
         .from(q(".hero-photo"), { autoAlpha: 0, duration: 2.4, ease: "sine.inOut" }, 0.2)
         .from(q(".hero-photo img"), { scale: 1.04, duration: 3, ease: "sine.out" }, 0.2)
-        .from(names.chars, { opacity: 0, yPercent: 55, rotate: 5, filter: "blur(8px)", duration: 1.2, stagger: 0.045 }, 0.45)
+        .from(names.chars, { opacity: 0, yPercent: 55, rotate: 5, ...soft(8), duration: 1.2, stagger: 0.045 }, 0.45)
         .from(q(".hero-meta"), { opacity: 0, y: 14, duration: 1, stagger: 0.12 }, 1.1)
         .from(q(".hero-nav li"), { opacity: 0, y: 10, duration: 0.8, stagger: 0.06 }, 1.3);
 

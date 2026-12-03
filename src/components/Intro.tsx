@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { gsap, SplitText, ScrollTrigger, useGSAP, prefersReducedMotion } from "@/lib/gsap";
+import { gsap, SplitText, ScrollTrigger, useGSAP, prefersReducedMotion, soft } from "@/lib/gsap";
 import { useIntro } from "./IntroProvider";
 import { wedding } from "@/lib/wedding";
 
@@ -77,12 +77,12 @@ export default function Intro() {
         .from(q(".card-fill"), { opacity: 0, duration: 1.4, ease: "sine.out" }, 0.7)
         .to(q(".arch-path"), { drawSVG: "0% 100%", duration: 2.1, ease: "power2.inOut", stagger: 0.12 }, 0.6)
         .to(q(".cross-path"), { drawSVG: "100%", duration: 0.9, ease: "power1.inOut", stagger: 0.25 }, 1.3)
-        .from(q(".bloom"), { opacity: 0, scale: 0.82, filter: "blur(10px)", duration: 2, ease: "power2.out", stagger: 0.25 }, 1.5)
+        .from(q(".bloom"), { opacity: 0, scale: 0.82, ...soft(10), duration: 2, ease: "power2.out", stagger: 0.25 }, 1.5)
         .from(q(".blessing"), { opacity: 0, y: 8, duration: 1 }, 1.7)
         .from(q(".wedding-of"), { opacity: 0, letterSpacing: "0.7em", duration: 1.4, ease: "power2.out" }, 2)
-        .from(albin.chars, { opacity: 0, yPercent: 40, rotate: 6, filter: "blur(6px)", duration: 1.1, stagger: 0.07 }, 2.3)
+        .from(albin.chars, { opacity: 0, yPercent: 40, rotate: 6, ...soft(6), duration: 1.1, stagger: 0.07 }, 2.3)
         .from(q(".n-amp"), { opacity: 0, scale: 0.6, duration: 1, ease: "back.out(2)" }, 2.75)
-        .from(greeshma.chars, { opacity: 0, yPercent: 40, rotate: 6, filter: "blur(6px)", duration: 1.1, stagger: 0.06 }, 2.9)
+        .from(greeshma.chars, { opacity: 0, yPercent: 40, rotate: 6, ...soft(6), duration: 1.1, stagger: 0.06 }, 2.9)
         .from(q(".intro-rule"), { scaleX: 0, duration: 1.2, ease: "power2.inOut" }, 3.4)
         .from(q(".intro-meta"), { opacity: 0, y: 10, duration: 1, stagger: 0.15 }, 3.6)
         .from(q(".open-btn"), { opacity: 0, y: 14, duration: 1 }, 4.1)
@@ -114,7 +114,7 @@ export default function Intro() {
     gsap
       .timeline({ onComplete: finish })
       .to(q(".open-btn"), { opacity: 0, y: -8, duration: 0.4, ease: "power2.in" })
-      .to(q(".card"), { scale: 1.08, opacity: 0, filter: "blur(6px)", duration: 1, ease: "power2.in" }, 0.1)
+      .to(q(".card"), { scale: 1.08, opacity: 0, ...soft(6), duration: 1, ease: "power2.in" }, 0.1)
       .to(q(".dust-layer"), { opacity: 0, duration: 0.8 }, 0.1)
       .to(q(".bloom"), { opacity: 0, scale: 1.05, duration: 1, ease: "power2.in" }, 0.1)
       .to(q(".seam"), { boxShadow: "0 0 24px 4px rgba(180,154,104,.65)", duration: 0.5 }, 0.5)

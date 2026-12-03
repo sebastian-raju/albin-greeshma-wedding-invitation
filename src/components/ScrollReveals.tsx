@@ -1,6 +1,6 @@
 "use client";
 
-import { gsap, ScrollTrigger, SplitText, useGSAP, prefersReducedMotion } from "@/lib/gsap";
+import { gsap, ScrollTrigger, SplitText, useGSAP, prefersReducedMotion, soft, isLite } from "@/lib/gsap";
 import { useIntro } from "./IntroProvider";
 
 /**
@@ -20,11 +20,11 @@ export default function ScrollReveals() {
       if (prefersReducedMotion()) return;
 
       const from: Record<string, gsap.TweenVars> = {
-        up: { y: 44, opacity: 0, filter: "blur(6px)" },
-        fade: { opacity: 0, filter: "blur(4px)" },
+        up: { y: 44, opacity: 0, ...soft(6) },
+        fade: { opacity: 0, ...soft(4) },
         left: { x: -50, opacity: 0 },
         right: { x: 50, opacity: 0 },
-        zoom: { scale: 0.92, opacity: 0, filter: "blur(6px)" },
+        zoom: { scale: 0.92, opacity: 0, ...soft(6) },
         spread: { letterSpacing: "0.9em", opacity: 0 },
       };
 
@@ -85,10 +85,12 @@ export default function ScrollReveals() {
       });
 
       // Section panels settle in: a slight scale-up and lift as they enter the screen.
+      // Phones: a plain slide (scaling whole rounded, grain-textured panels on every scroll frame is heavy there)
+      const lite = isLite();
       gsap.utils.toArray<HTMLElement>("[data-section='unfold']").forEach((el) => {
         gsap.fromTo(
           el,
-          { scale: 0.94, y: 40, transformOrigin: "50% 0%" },
+          { scale: lite ? 1 : 0.94, y: lite ? 30 : 40, transformOrigin: "50% 0%" },
           {
             scale: 1,
             y: 0,

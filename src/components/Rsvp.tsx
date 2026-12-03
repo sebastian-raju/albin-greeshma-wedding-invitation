@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { gsap, SplitText, useGSAP, prefersReducedMotion } from "@/lib/gsap";
+import { gsap, SplitText, useGSAP, prefersReducedMotion, soft } from "@/lib/gsap";
 import { wedding } from "@/lib/wedding";
 import { SectionTitle } from "./Ornament";
 
@@ -83,7 +83,7 @@ export default function Rsvp() {
       const tl = gsap.timeline();
       tl.from(thanks.current, { opacity: 0, y: 20, duration: 0.8 })
         .from(q(".heart"), { drawSVG: 0, duration: 1.6, ease: "power2.inOut" }, 0.1)
-        .from(split.chars, { opacity: 0, yPercent: 50, filter: "blur(6px)", stagger: 0.04, duration: 0.9 }, 0.5)
+        .from(split.chars, { opacity: 0, yPercent: 50, ...soft(6), stagger: 0.04, duration: 0.9 }, 0.5)
         .from(q(".thanks-copy"), { opacity: 0, y: 10, duration: 0.8, stagger: 0.12 }, 1);
       if (attending === "yes") {
         q(".petal").forEach((p) => {

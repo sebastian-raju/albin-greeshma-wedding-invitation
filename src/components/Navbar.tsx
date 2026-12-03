@@ -16,18 +16,17 @@ export default function Navbar() {
     const heroNav = document.getElementById("hero-nav");
     // On short screens the hero hides its own menu, so the bar appears after a short scroll instead
     const heroNavHidden = () => !heroNav || getComputedStyle(heroNav).display === "none";
-    let full: ScrollTrigger | undefined;
-    let short: ScrollTrigger | undefined;
     // onRefresh can fire while the triggers are still being created, so read them defensively
-    const update = () => setPinned(Boolean(heroNavHidden() ? short?.isActive : full?.isActive));
-    full = ScrollTrigger.create({
+    const st: { full?: ScrollTrigger; short?: ScrollTrigger } = {};
+    const update = () => setPinned(Boolean(heroNavHidden() ? st.short?.isActive : st.full?.isActive));
+    st.full = ScrollTrigger.create({
       trigger: "#hero-nav",
       start: "bottom top+=40",
       end: "max",
       onToggle: update,
       onRefresh: update,
     });
-    short = ScrollTrigger.create({
+    st.short = ScrollTrigger.create({
       trigger: "#home",
       start: "top -80",
       end: "max",
@@ -35,8 +34,8 @@ export default function Navbar() {
       onRefresh: update,
     });
     return () => {
-      full?.kill();
-      short?.kill();
+      st.full?.kill();
+      st.short?.kill();
     };
   });
 
@@ -63,7 +62,7 @@ export default function Navbar() {
     <>
       <header
         ref={bar}
-        className={`fixed inset-x-0 top-0 z-50 border-b border-gold-soft/70 bg-paper/85 backdrop-blur-md transition-transform duration-500 md:-translate-y-full ${pinned ? "md:translate-y-0" : ""}`}
+        className={`fixed inset-x-0 top-0 z-50 border-b border-gold-soft/70 bg-paper/95 md:bg-paper/85 md:backdrop-blur-md transition-transform duration-500 md:-translate-y-full ${pinned ? "md:translate-y-0" : ""}`}
       >
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 md:px-8">
           <button

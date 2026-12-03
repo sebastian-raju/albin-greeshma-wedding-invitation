@@ -17,7 +17,7 @@ function Unit({ value, label }: { value: number | null; label: string }) {
       first.current = false;
       return;
     }
-    gsap.fromTo(num.current, { yPercent: -35, opacity: 0, filter: "blur(4px)" }, { yPercent: 0, opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "power3.out" });
+    gsap.fromTo(num.current, { yPercent: -35, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: "power3.out" });
   }, [value]);
 
   return (

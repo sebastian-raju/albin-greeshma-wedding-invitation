@@ -94,8 +94,9 @@ export default function FlowerField() {
       };
     };
 
+    const w0 = () => window.innerWidth;
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, w0() < 768 ? 1.5 : 2);
       w = window.innerWidth;
       h = window.innerHeight;
       canvas.width = Math.round(w * dpr);
